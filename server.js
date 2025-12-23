@@ -6,10 +6,10 @@ const app = express();
 const PORT = 3000;
 const NOTES_FILE = path.join(__dirname, 'notes.json');
 
-// Middleware для парсинга JSON
+
 app.use(express.json());
 
-// Функция для чтения заметок из файла
+
 function readNotes() {
     try {
         if (fs.existsSync(NOTES_FILE)) {
@@ -22,7 +22,7 @@ function readNotes() {
     }
 }
 
-// Функция для записи заметок в файл
+
 function writeNotes(notes) {
     try {
         fs.writeFileSync(NOTES_FILE, JSON.stringify(notes, null, 2), 'utf8');
@@ -32,7 +32,7 @@ function writeNotes(notes) {
     }
 }
 
-// GET /notes - получить все заметки
+
 app.get('/notes', (req, res) => {
     const notes = readNotes();
     if (notes.length === 0) {
@@ -41,7 +41,7 @@ app.get('/notes', (req, res) => {
     res.status(200).json(notes);
 });
 
-// GET /note/:id - получить заметку по id
+
 app.get('/note/:id', (req, res) => {
     const notes = readNotes();
     const id = parseInt(req.params.id);
@@ -53,7 +53,7 @@ app.get('/note/:id', (req, res) => {
     res.status(200).json(note);
 });
 
-// GET /note/read/:title - получить заметку по названию
+
 app.get('/note/read/:title', (req, res) => {
     const notes = readNotes();
     const title = decodeURIComponent(req.params.title);
@@ -65,7 +65,7 @@ app.get('/note/read/:title', (req, res) => {
     res.status(200).json(note);
 });
 
-// POST /note/ - создать новую заметку
+
 app.post('/note/', (req, res) => {
     const notes = readNotes();
     const { title, content } = req.body;
@@ -74,13 +74,13 @@ app.post('/note/', (req, res) => {
         return res.status(409).json({ error: 'Необходимо указать title и content' });
     }
     
-    // Проверка на дубликат по title
+   
     const existingNote = notes.find(n => n.title === title);
     if (existingNote) {
         return res.status(409).json({ error: 'Заметка с таким названием уже существует' });
     }
     
-    // Генерация id
+    
     let newId = 1;
     if (notes.length > 0) {
         const maxId = Math.max(...notes.map(n => n.id));
@@ -105,7 +105,7 @@ app.post('/note/', (req, res) => {
     }
 });
 
-// DELETE /note/:id - удалить заметку по id
+
 app.delete('/note/:id', (req, res) => {
     const notes = readNotes();
     const id = parseInt(req.params.id);
@@ -124,7 +124,7 @@ app.delete('/note/:id', (req, res) => {
     }
 });
 
-// PUT /note/:id - изменить заметку по id
+
 app.put('/note/:id', (req, res) => {
     const notes = readNotes();
     const id = parseInt(req.params.id);
@@ -140,7 +140,7 @@ app.put('/note/:id', (req, res) => {
         return res.status(409).json({ error: 'Необходимо указать title и content' });
     }
     
-    // Проверка на дубликат по title (если title изменился)
+    
     if (notes[noteIndex].title !== title) {
         const existingNote = notes.find(n => n.title === title && n.id !== id);
         if (existingNote) {
@@ -148,7 +148,7 @@ app.put('/note/:id', (req, res) => {
         }
     }
     
-    // Обновление заметки
+    
     notes[noteIndex].title = title;
     notes[noteIndex].content = content;
     notes[noteIndex].changed = new Date().toISOString();
@@ -160,7 +160,7 @@ app.put('/note/:id', (req, res) => {
     }
 });
 
-// Запуск сервера
+
 app.listen(PORT, () => {
     console.log(`Сервер запущен на порту ${PORT}`);
 });
