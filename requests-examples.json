@@ -1,0 +1,179 @@
+{
+  "examples": {
+    "1. GET /notes - получить все заметки": {
+      "method": "GET",
+      "url": "http://localhost:3000/notes",
+      "headers": {},
+      "body": null,
+      "curl": "curl -X GET http://localhost:3000/notes",
+      "description": "Возвращает массив всех заметок. Статус: 200 (если есть заметки) или 404 (если заметок нет)"
+    },
+    
+    "2. GET /note/:id - получить заметку по id": {
+      "method": "GET",
+      "url": "http://localhost:3000/note/1",
+      "headers": {},
+      "body": null,
+      "curl": "curl -X GET http://localhost:3000/note/1",
+      "description": "Возвращает заметку с указанным id. Статус: 200 (найдена) или 404 (не найдена)"
+    },
+    
+    "3. GET /note/read/:title - получить заметку по названию": {
+      "method": "GET",
+      "url": "http://localhost:3000/note/read/Моя%20первая%20заметка",
+      "headers": {},
+      "body": null,
+      "curl": "curl -X GET \"http://localhost:3000/note/read/Моя%20первая%20заметка\"",
+      "description": "Возвращает заметку с указанным названием. Статус: 200 (найдена) или 404 (не найдена)"
+    },
+    
+    "4. POST /note/ - создать новую заметку": {
+      "method": "POST",
+      "url": "http://localhost:3000/note/",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Моя первая заметка",
+        "content": "Это содержимое моей первой заметки"
+      },
+      "curl": "curl -X POST http://localhost:3000/note/ -H \"Content-Type: application/json\" -d \"{\\\"title\\\":\\\"Моя первая заметка\\\",\\\"content\\\":\\\"Это содержимое моей первой заметки\\\"}\"",
+      "description": "Создает новую заметку. Статус: 201 (создана) или 409 (ошибка/дубликат)"
+    },
+    
+    "5. DELETE /note/:id - удалить заметку по id": {
+      "method": "DELETE",
+      "url": "http://localhost:3000/note/1",
+      "headers": {},
+      "body": null,
+      "curl": "curl -X DELETE http://localhost:3000/note/1",
+      "description": "Удаляет заметку с указанным id. Статус: 204 (удалена) или 409 (не найдена)"
+    },
+    
+    "6. PUT /note/:id - изменить заметку по id": {
+      "method": "PUT",
+      "url": "http://localhost:3000/note/1",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Обновленное название",
+        "content": "Обновленное содержимое заметки"
+      },
+      "curl": "curl -X PUT http://localhost:3000/note/1 -H \"Content-Type: application/json\" -d \"{\\\"title\\\":\\\"Обновленное название\\\",\\\"content\\\":\\\"Обновленное содержимое заметки\\\"}\"",
+      "description": "Обновляет заметку с указанным id. Статус: 204 (обновлена) или 409 (ошибка/не найдена)"
+    }
+  },
+  
+  "postman_collection": {
+    "info": {
+      "name": "Notes REST API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "GET /notes",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/notes",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["notes"]
+          }
+        }
+      },
+      {
+        "name": "GET /note/:id",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/note/1",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["note", "1"]
+          }
+        }
+      },
+      {
+        "name": "GET /note/read/:title",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/note/read/Моя%20первая%20заметка",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["note", "read", "Моя первая заметка"]
+          }
+        }
+      },
+      {
+        "name": "POST /note/",
+        "request": {
+          "method": "POST",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Моя первая заметка\",\n  \"content\": \"Это содержимое моей первой заметки\"\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/note/",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["note", ""]
+          }
+        }
+      },
+      {
+        "name": "DELETE /note/:id",
+        "request": {
+          "method": "DELETE",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/note/1",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["note", "1"]
+          }
+        }
+      },
+      {
+        "name": "PUT /note/:id",
+        "request": {
+          "method": "PUT",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Обновленное название\",\n  \"content\": \"Обновленное содержимое заметки\"\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/note/1",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["note", "1"]
+          }
+        }
+      }
+    ]
+  }
+}
+

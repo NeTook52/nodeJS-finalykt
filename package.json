@@ -1,0 +1,21 @@
+{
+  "name": "notes-rest-api",
+  "version": "1.0.0",
+  "description": "REST API для хранения заметок",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "rest",
+    "api",
+    "notes"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+
